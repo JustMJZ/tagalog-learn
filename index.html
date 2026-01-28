@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0d47a1">
+  <title>Tagalog Learn</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE_KEY"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <button id="back-btn" class="hidden" aria-label="Go back">&#8592;</button>
+      <h1>Tagalog Learn</h1>
+      <button id="stats-btn" aria-label="View stats">&#9734;</button>
+    </header>
+
+    <!-- Main Menu -->
+    <section id="menu" class="screen active">
+      <div class="menu-greeting">
+        <p>Magandang araw!</p>
+        <span>Good day!</span>
+      </div>
+      <nav class="menu-grid">
+        <button class="menu-item" data-screen="categories">
+          <span class="menu-icon">&#128218;</span>
+          <span>Flashcards</span>
+        </button>
+        <button class="menu-item" data-screen="quiz-menu">
+          <span class="menu-icon">&#128221;</span>
+          <span>Quiz</span>
+        </button>
+        <button class="menu-item" data-screen="phrases">
+          <span class="menu-icon">&#128172;</span>
+          <span>Phrases</span>
+        </button>
+        <button class="menu-item" data-screen="progress">
+          <span class="menu-icon">&#128200;</span>
+          <span>Progress</span>
+        </button>
+      </nav>
+      <div class="daily-word">
+        <p>Word of the Day</p>
+        <div id="daily-word-content"></div>
+      </div>
+    </section>
+
+    <!-- Categories Screen -->
+    <section id="categories" class="screen">
+      <h2>Choose a Category</h2>
+      <div id="category-list" class="category-grid"></div>
+    </section>
+
+    <!-- Flashcard Screen -->
+    <section id="flashcard" class="screen">
+      <div class="flashcard-progress">
+        <span id="card-counter">1 / 10</span>
+        <div class="progress-bar"><div id="card-progress"></div></div>
+      </div>
+      <div id="flashcard-container" class="flashcard-container">
+        <div id="flashcard-inner" class="flashcard-inner">
+          <div class="flashcard-front">
+            <p id="card-tagalog" class="card-main"></p>
+            <div class="speak-buttons">
+              <button id="speak-btn" class="speak-btn" aria-label="Listen">&#128266;</button>
+              <button id="speak-slow-btn" class="speak-btn slow" aria-label="Listen slowly">&#128034;</button>
+            </div>
+          </div>
+          <div class="flashcard-back">
+            <p id="card-english" class="card-main"></p>
+            <p id="card-pronunciation" class="card-sub"></p>
+          </div>
+        </div>
+      </div>
+      <p class="flashcard-hint">Tap card to flip</p>
+      <div class="flashcard-controls">
+        <button id="card-prev" class="control-btn">&#8592; Previous</button>
+        <button id="card-know" class="control-btn know-btn">I know this &#10003;</button>
+        <button id="card-next" class="control-btn">Next &#8594;</button>
+      </div>
+    </section>
+
+    <!-- Quiz Menu -->
+    <section id="quiz-menu" class="screen">
+      <h2>Choose Quiz Type</h2>
+      <div class="quiz-options">
+        <button class="quiz-option" data-quiz="multiple">
+          <span class="quiz-icon">&#127919;</span>
+          <span class="quiz-title">Multiple Choice</span>
+          <span class="quiz-desc">Pick the correct translation</span>
+        </button>
+        <button class="quiz-option" data-quiz="typing">
+          <span class="quiz-icon">&#9000;</span>
+          <span class="quiz-title">Type the Answer</span>
+          <span class="quiz-desc">Write the English translation</span>
+        </button>
+        <button class="quiz-option" data-quiz="listening">
+          <span class="quiz-icon">&#128266;</span>
+          <span class="quiz-title">Listening Quiz</span>
+          <span class="quiz-desc">Hear the word, pick the answer</span>
+        </button>
+      </div>
+      <div class="quiz-settings">
+        <label>
+          <span>Number of questions:</span>
+          <select id="quiz-count">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz" class="screen">
+      <div class="quiz-header">
+        <span id="quiz-counter">1 / 10</span>
+        <span id="quiz-score">Score: 0</span>
+      </div>
+      <div class="progress-bar"><div id="quiz-progress"></div></div>
+      <div id="quiz-question" class="quiz-question"></div>
+      <div id="quiz-options" class="quiz-options-grid"></div>
+      <div id="quiz-typing" class="quiz-typing hidden">
+        <input type="text" id="quiz-input" placeholder="Type your answer..." autocomplete="off">
+        <button id="quiz-submit">Check Answer</button>
+      </div>
+      <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+      <button id="quiz-next" class="hidden">Next Question &#8594;</button>
+    </section>
+
+    <!-- Quiz Results -->
+    <section id="quiz-results" class="screen">
+      <div class="results-container">
+        <h2>Quiz Complete!</h2>
+        <div id="results-score" class="results-score"></div>
+        <div id="results-message" class="results-message"></div>
+        <div id="results-breakdown" class="results-breakdown"></div>
+        <div class="results-actions">
+          <button id="retry-quiz" class="action-btn">Try Again</button>
+          <button id="back-menu" class="action-btn primary">Back to Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phrases Screen -->
+    <section id="phrases" class="screen">
+      <h2>Common Phrases</h2>
+      <div id="phrase-categories" class="phrase-tabs"></div>
+      <div id="phrase-list" class="phrase-list"></div>
+    </section>
+
+    <!-- Progress Screen -->
+    <section id="progress" class="screen">
+      <h2>Your Progress</h2>
+      <div class="stats-overview">
+        <div class="stat-card">
+          <span id="stat-learned" class="stat-number">0</span>
+          <span class="stat-label">Words Learned</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-streak" class="stat-number">0</span>
+          <span class="stat-label">Day Streak</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-quizzes" class="stat-number">0</span>
+          <span class="stat-label">Quizzes Taken</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-accuracy" class="stat-number">0%</span>
+          <span class="stat-label">Quiz Accuracy</span>
+        </div>
+      </div>
+      <h3>Category Progress</h3>
+      <div id="category-progress" class="category-progress"></div>
+      <button id="reset-progress" class="reset-btn">Reset All Progress</button>
+    </section>
+
+    <!-- Stats Modal -->
+    <div id="stats-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Quick Stats</h3>
+        <p>Words learned: <span id="modal-learned">0</span></p>
+        <p>Day streak: <span id="modal-streak">0</span> days</p>
+        <p>Quiz accuracy: <span id="modal-accuracy">0%</span></p>
+        <button id="close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Attribution (required for free ResponsiveVoice) -->
+    <div id="rv-attribution" style="position:fixed;bottom:0;left:0;right:0;background:#f5f5f5;padding:4px;text-align:center;font-size:10px;color:#999;">
+      <a href="https://responsivevoice.org" target="_blank" style="color:#666;">Voice by ResponsiveVoice</a>
+    </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
